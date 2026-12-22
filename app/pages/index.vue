@@ -194,6 +194,9 @@ useHead({
 
     <UiDivider />
 
+    <!-- Traz o próprio divisor: some inteira sem depoimentos e sem formulário. -->
+    <HomeTestimonials />
+
     <HomeNow />
 
     <UiDivider />

@@ -52,7 +52,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     lastfmApiKey: '',
     lastfmUser: '',
+    // Depoimentos (server/api/depoimentos.*). Sem a chave pública do Turnstile, o formulário some.
+    githubToken: '',
+    testimonialsRepo: 'andrrms/depoimentos',
+    turnstileSecretKey: '',
     public: {
+      turnstileSiteKey: '',
       // Base das URLs absolutas (canonical, og:image, sitemap). O app também responde no squareweb.app.
       siteUrl: 'https://asilveira.com.br',
     },
