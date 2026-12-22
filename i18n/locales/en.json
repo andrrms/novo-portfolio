@@ -33,17 +33,34 @@
   },
   "testimonials": {
     "title": "Testimonials",
-    "write": "Write a testimonial",
-    "received": "Got it! It'll show up here once I've read it.",
+    "write": "Write your testimonial",
+    "inviteTitle": "Have we worked together?",
+    "inviteText": "Tell me how it went",
+    "receivedTitle": "Got it!",
+    "receivedText": "It'll show up here once I've read it",
     "name": "Name",
     "role": "Role and company",
     "link": "Link",
     "optional": "(optional)",
     "text": "Testimonial",
+    "note": "P.S.: don't write a bible, but don't write a short DM either.",
+    "starters": [
+      "André is the most amazing person I know because…",
+      "You should DEFINITELY hire André because…",
+      "André didn't pay me to write this, but…",
+      "I didn't want to praise André in public, but…",
+      "The project was going fine, until André went on vacation and…",
+      "If I could clone André, I would…",
+      "I thought he was just another dev, until the day André…"
+    ],
     "send": "Send",
     "sending": "Sending…",
     "tooMany": "Too many submissions for now. Try again later.",
-    "failed": "Couldn't send it. Try again."
+    "failed": "Couldn't send it. Try again.",
+    "more": "Read more",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next"
   },
   "now": {
     "title": "Now",

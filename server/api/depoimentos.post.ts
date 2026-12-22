@@ -15,6 +15,12 @@ const LIMIT_PER_HOUR = 3;
  */
 export default defineEventHandler(async (event) => {
   const repo = useTestimonialsRepo();
+  // Em dev, sem token, finge o envio com a demora real, para dar para ver a animação inteira.
+  if (import.meta.dev && !repo) {
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    setResponseStatus(event, 201);
+    return null;
+  }
   const { turnstileSecretKey } = useRuntimeConfig();
   if (!repo || !turnstileSecretKey) throw createError({ statusCode: 503 });
 

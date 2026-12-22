@@ -33,17 +33,34 @@
   },
   "testimonials": {
     "title": "Depoimentos",
-    "write": "Escrever um depoimento",
-    "received": "Recebido! Ele aparece aqui depois que eu ler.",
+    "write": "Escreva o seu depoimento",
+    "inviteTitle": "Já trabalhou comigo?",
+    "inviteText": "Conte como foi",
+    "receivedTitle": "Recebido!",
+    "receivedText": "Ele aparece aqui depois que eu ler",
     "name": "Nome",
     "role": "Cargo e empresa",
     "link": "Link",
     "optional": "(opcional)",
     "text": "Depoimento",
+    "note": "P.S.: não escreva uma bíblia, mas também não escreva uma mensagem de WhatsApp.",
+    "starters": [
+      "O André é a pessoa mais incrível que eu conheço porque…",
+      "Você COM CERTEZA deveria contratar o André porque…",
+      "O André não me pagou para escrever isto, mas…",
+      "Eu não queria elogiar o André em público, mas…",
+      "Tudo ia bem no projeto, até que o André saiu de férias e…",
+      "Se desse para clonar o André, eu…",
+      "Eu achava que era só mais um dev, até o dia em que o André…"
+    ],
     "send": "Enviar",
     "sending": "Enviando…",
     "tooMany": "Muitos envios por agora. Tenta de novo mais tarde.",
-    "failed": "Não deu para enviar. Tenta de novo."
+    "failed": "Não deu para enviar. Tenta de novo.",
+    "more": "Ver mais",
+    "close": "Fechar",
+    "previous": "Anterior",
+    "next": "Próximo"
   },
   "now": {
     "title": "Agora",

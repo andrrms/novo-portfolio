@@ -24,6 +24,11 @@
 	--primary: #75C9FA; */
 
 	--pattern-foreground: color-mix(in oklab, var(--primary) 25%, transparent);
+
+	/* Papel de carta dos depoimentos. */
+	--paper: #F4EEDD;
+	--ink: #1B2370;
+	--backdrop: rgb(13 19 74 / .85);
 }
 
 @theme inline {
@@ -106,10 +111,12 @@ html[data-lights="off"] {
 	--primary: #FFFFFF;
 	--primary-foreground: #100A24;
 	--pattern-dot: #241B47;
+	--paper: #1F1838;
+	--ink: #E4E0F5;
 }
 
-html[data-lights="off"] :is(iframe, .stamp, .cassette, .sticker, .cover),
-html[data-lights="off"] img:not(:is(.stamp, .cassette, .cover) img) {
+html[data-lights="off"] :is(iframe, .stamp, .cassette, .sticker, .cover, .mailbox, .envelope),
+html[data-lights="off"] img:not(:is(.stamp, .cassette, .cover, .envelope) img) {
 	filter: brightness(.35) saturate(.7);
 }
 
@@ -128,6 +135,36 @@ html[data-lights="off"] img:not(:is(.stamp, .cassette, .cover) img) {
 
 html[data-lights="off"] .uv-mark {
 	visibility: visible;
+}
+
+/* Força da pauta. Registrada para poder ser animada. */
+@property --rule {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 22%;
+}
+
+/* Papel de carta dos depoimentos, publicados e em escrita. */
+@layer components {
+	.letter {
+		color-scheme: light;
+		border-radius: 2px;
+		background-color: var(--paper);
+		color: var(--ink);
+		box-shadow: 0 2px 0 rgb(10 16 80 / .5), 0 10px 14px rgb(5 10 60 / .35);
+	}
+
+	/* Pauta: uma linha a cada 2rem, a mesma altura da linha do texto. */
+	.ruled {
+		background: repeating-linear-gradient(transparent 0 calc(2rem - 2px), color-mix(in srgb, var(--ink) var(--rule), transparent) calc(2rem - 2px) calc(2rem - 1px), transparent calc(2rem - 1px) 2rem) local;
+		font: 500 1.5rem/2rem var(--font-hand);
+	}
+}
+
+/* Fora da camada: dentro dela, o ::selection geral ganharia. */
+.letter ::selection {
+	background-color: var(--ink);
+	color: var(--paper);
 }
 
 /* Texto vindo do Nuxt Content (blog e projetos). */
@@ -212,6 +249,30 @@ html[data-lights="off"] .uv-mark {
 	height: auto;
 }
 
+/*
+ * Carta do depoimento abrindo em tela cheia (HomeTestimonialCarousel). O papel é o próprio grupo, que
+ * cresce sem falhas enquanto o texto antigo, com outras quebras de linha, dá lugar ao novo.
+ */
+::view-transition-group(letter) {
+	overflow: clip;
+	border-radius: 2px;
+	background: var(--paper);
+	box-shadow: 0 2px 0 rgb(10 16 80 / .5), 0 10px 14px rgb(5 10 60 / .35);
+	animation-duration: 450ms;
+}
+
+/* O alfinete é espetado quando a carta volta ao mural. */
+::view-transition-new(letter-pin) {
+	animation: letter-pin 200ms 330ms ease-out both;
+}
+
+@keyframes letter-pin {
+	from {
+		opacity: 0;
+		transform: translateY(-16px) scale(1.25);
+	}
+}
+
 /* Teste (IMMERSIVE em pages/projetos/[slug].vue): a página do projeto assume as cores dele. */
 [data-project="orla"] {
 	--background: #102225;
@@ -233,4 +294,11 @@ html[data-lights="off"] .uv-mark {
 	--primary: #ff6fb8;
 	--primary-foreground: #0a0a0a;
 	--pattern-dot: #404040;
+}
+
+/* A barra de rolagem é reservada acima: travar a página não muda a largura, só falta escurecer o vão dela. */
+html:has(dialog:modal) {
+	overflow: hidden;
+	/* Uma cor só: o vão ignora gradientes. É o --backdrop já somado ao fundo. */
+	background-color: color-mix(in srgb, var(--background), rgb(13 19 74) 85%);
 }
