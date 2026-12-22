@@ -7,11 +7,14 @@
  * De madrugada, num computador, o botão "dark mode" (`lamp`) solta a cordinha da luminária (useLamp).
  * Enquanto a cordinha não desce, ele pisca como neon e ganha um "psst!" pichado em cima.
  */
+const { t } = useI18n();
+const localePath = useLocalePath();
+
 const BUTTONS: { file: string; alt: string; href?: string; lamp?: true }[] = [
-  { file: 'asilveira.gif', alt: 'asilveira.com.br', href: '/' },
+  { file: 'asilveira.gif', alt: 'asilveira.com.br', href: localePath('/') },
   { file: 'claude.gif', alt: 'Made with Claude', href: 'https://claude.ai' },
   { file: 't3code.gif', alt: 'T3 Code', href: 'https://t3.codes' },
-  { file: 'email.gif', alt: 'Questions or comments? Mande um e-mail', href: 'mailto:pro.andresilveira@gmail.com' },
+  { file: 'email.gif', alt: t('buttons.email'), href: 'mailto:pro.andresilveira@gmail.com' },
   { file: 'fedora.gif', alt: 'Powered by Fedora' },
   { file: 'portal.gif', alt: 'Portal' },
   { file: 'gnu-linux.gif', alt: 'Made on GNU/Linux' },

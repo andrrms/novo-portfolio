@@ -13,7 +13,7 @@ const isVisible = computed(() => y.value > 200);
     <button
       v-if="isVisible"
       class="fixed flex items-center justify-center bottom-5 right-5 bg-background-muted text-foreground-accent border border-foreground-muted hover:bg-background hover:text-foreground p-3 rounded-full aspect-square transition-colors"
-      aria-label="Voltar ao topo"
+      :aria-label="$t('nav.scrollTop')"
       @click="scrollToTop"
     >
       <Icon name="material-symbols:arrow-upward-rounded" size="1.5em" />

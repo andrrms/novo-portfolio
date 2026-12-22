@@ -1,7 +1,10 @@
 export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public;
-  const projects = await queryCollection(event, 'projetos').select('path').all();
-  const urls = ['', ...projects.map(project => project.path)]
+  const projects = await Promise.all([
+    queryCollection(event, 'projetos').select('path').all(),
+    queryCollection(event, 'projects').select('path').all(),
+  ]);
+  const urls = ['', '/en', ...projects.flat().map(project => project.path)]
     .map(path => `<url><loc>${siteUrl}${path}</loc></url>`)
     .join('');
 

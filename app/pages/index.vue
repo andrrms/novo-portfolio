@@ -1,18 +1,17 @@
 <script lang="ts" setup>
 const { siteUrl } = useRuntimeConfig().public;
-const description = 'Desenvolvedor full-stack com base sólida em front-end.';
+const { t, locale } = useI18n();
+const description = t('seo.description');
 
 useSeoMeta({
   description,
   ogTitle: 'André Silveira',
   ogDescription: description,
   ogType: 'profile',
-  ogUrl: siteUrl,
-  ogImage: { url: `${siteUrl}/og.png`, width: 1200, height: 630, alt: 'André Silveira, desenvolvedor full-stack' },
+  ogImage: { url: `${siteUrl}/${locale.value === 'en' ? 'og-en.png' : 'og.png'}`, width: 1200, height: 630, alt: t('seo.imageAlt') },
 });
 
 useHead({
-  link: [{ rel: 'canonical', href: siteUrl }],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
@@ -20,7 +19,7 @@ useHead({
       '@type': 'Person',
       name: 'André Rufino M. Silveira',
       alternateName: 'André Silveira',
-      jobTitle: 'Desenvolvedor full-stack',
+      jobTitle: t('seo.jobTitle'),
       url: siteUrl,
       sameAs: ['https://www.github.com/andrrms', 'https://www.linkedin.com/in/andrrms'],
     }),
@@ -73,34 +72,34 @@ useHead({
               </svg>
               <span class="absolute -top-9 left-[calc(100%+1.5rem)] flex -rotate-8 flex-col items-center whitespace-nowrap">
                 <UiJinxTag class="w-32 text-uv-pink" />
-                <span class="font-hand text-xl leading-none font-bold text-uv-cyan">ESTEVE AQUI</span>
+                <span class="font-hand text-xl leading-none font-bold text-uv-cyan">{{ $t('jinx.wasHere') }}</span>
               </span>
             </UiUvMark>
           </UiChalkMark>
         </h1>
-        <p class="text-foreground-accent text-sm border-y border-foreground-muted px-3 py-1">Desenvolvedor full-stack com base <span class="relative">sólida<UiUvMark class="inset-0 text-uv-pink">
+        <i18n-t keypath="profile.tagline" tag="p" scope="global" class="text-foreground-accent text-sm border-y border-foreground-muted px-3 py-1"><template #solid><span class="relative">{{ $t('profile.solid') }}<UiUvMark class="inset-0 text-uv-pink">
           <svg viewBox="0 0 60 10" preserveAspectRatio="none" class="absolute -inset-x-1 top-1/2 h-2.5 w-[calc(100%+0.5rem)] -translate-y-1/2 overflow-visible" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
             <path d="M0 4 C 15 1, 32 6, 60 2 M2 9 C 20 6, 40 10, 58 6" vector-effect="non-scaling-stroke" />
           </svg>
-          <span class="absolute bottom-[90%] left-1/2 -translate-x-1/2 -rotate-6 font-marker text-lg whitespace-nowrap">EXPLOSIVA</span>
-        </UiUvMark></span> em front-end.</p>
+          <span class="absolute bottom-[90%] left-1/2 -translate-x-1/2 -rotate-6 font-marker text-lg whitespace-nowrap">{{ $t('jinx.solid') }}</span>
+        </UiUvMark></span></template></i18n-t>
 
         <ul class="flex flex-col gap-2 px-3 py-3">
           <li class="flex items-center gap-3">
             <Icon name="material-symbols:code-rounded" size="1.1em" class="text-primary shrink-0" />
             <span class="relative">
-              Líder técnico
+              {{ $t('profile.role') }}
               <UiUvMark class="top-1/2 left-full ms-2 flex -translate-y-1/2 items-center gap-1 text-uv-pink">
                 <svg viewBox="0 0 40 16" class="w-9 overflow-visible" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M38 10 C 28 2, 14 14, 3 8 M9 3 L2 8 L9 13" />
                 </svg>
-                <span class="-rotate-6 font-marker text-base whitespace-nowrap">chefe de quê?</span>
+                <span class="-rotate-6 font-marker text-base whitespace-nowrap">{{ $t('jinx.role') }}</span>
               </UiUvMark>
             </span>
           </li>
           <li class="flex items-center gap-3">
             <Icon name="material-symbols:location-on-outline-rounded" size="1.1em" class="text-primary shrink-0" />
-            Campo Grande, MS - Brasil
+            {{ $t('profile.location') }}
           </li>
           <li class="flex items-center gap-3">
             <Icon name="material-symbols:mail-outline-rounded" size="1.1em" class="text-primary shrink-0" />
@@ -157,30 +156,30 @@ useHead({
 
     <UiDivider />
 
-    <UiSection title="Sobre Mim">
+    <UiSection :title="$t('about.title')">
       <UiSticker icon="mdi:star" color="#F5B700" :size="68" :rotate="16" top="0.25rem" offset="1.75rem" />
       <div class="p-4 space-y-3">
-        <p>Sou desenvolvedor full-stack e <span class="relative whitespace-nowrap">aprendi a programar sozinho<UiUvMark class="inset-0">
+        <i18n-t keypath="about.work" tag="p" scope="global"><template #highlight><span class="relative whitespace-nowrap">{{ $t('about.workHighlight') }}<UiUvMark class="inset-0">
           <svg viewBox="0 0 100 8" preserveAspectRatio="none" class="absolute inset-x-0 -bottom-1.5 h-2 w-full overflow-visible text-uv-pink" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M0 4 l4 -3 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -3" vector-effect="non-scaling-stroke" />
           </svg>
-          <span class="absolute right-0 bottom-[calc(100%+0.1rem)] rotate-2 font-hand text-xl font-bold whitespace-nowrap text-uv-cyan">eu aprendi a explodir sozinha</span>
-        </UiUvMark></span>. Desde 2023 trabalho na Catálise Investimentos, cuidando do front-end em Vue e Nuxt e do back-end em PHP.</p>
-        <p>Gosto de construir coisas complexas do jeito mais simples possível. Me importo MUITO com interface: acessibilidade, performance e os detalhes pequenos que <span class="relative whitespace-nowrap">quase ninguém nota<UiUvMark class="-inset-x-3 -inset-y-1.5 text-uv-cyan">
+          <span class="absolute right-0 bottom-[calc(100%+0.1rem)] rotate-2 font-hand text-xl font-bold whitespace-nowrap text-uv-cyan">{{ $t('jinx.selfTaught') }}</span>
+        </UiUvMark></span></template></i18n-t>
+        <i18n-t keypath="about.craft" tag="p" scope="global"><template #highlight><span class="relative whitespace-nowrap">{{ $t('about.craftHighlight') }}<UiUvMark class="-inset-x-3 -inset-y-1.5 text-uv-cyan">
           <svg viewBox="0 0 100 30" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M52 3 C 85 1, 99 8, 98 15 C 97 25, 70 29, 45 28 C 15 27, 1 22, 2 14 C 3 6, 25 2, 60 4 C 80 5, 96 10, 95 17 C 93 26, 60 30, 30 26" vector-effect="non-scaling-stroke" />
           </svg>
           <svg viewBox="0 0 60 30" class="absolute top-full right-0 h-8 w-16 overflow-visible" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 2 C 12 18, 30 26, 54 22 M46 16 l9 6 l-9 5" />
           </svg>
-          <span class="absolute top-[calc(100%+1.25rem)] -right-26 rotate-5 font-marker text-lg whitespace-nowrap">EU NOTEI ;)</span>
-        </UiUvMark></span> (mas todo mundo sente).</p>
-        <p>Fora do trabalho, vivo <span class="relative whitespace-nowrap">começando projeto pessoal<UiUvMark class="inset-0 text-uv-lime">
+          <span class="absolute top-[calc(100%+1.25rem)] -right-26 rotate-5 font-marker text-lg whitespace-nowrap">{{ $t('jinx.noticed') }}</span>
+        </UiUvMark></span></template></i18n-t>
+        <i18n-t keypath="about.offWork" tag="p" scope="global"><template #highlight><span class="relative whitespace-nowrap">{{ $t('about.offWorkHighlight') }}<UiUvMark class="inset-0 text-uv-lime">
           <svg viewBox="0 0 100 8" preserveAspectRatio="none" class="absolute inset-x-0 -bottom-1 h-2 w-full overflow-visible" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <path d="M0 3 C 30 6, 60 1, 100 4 M4 7 C 40 5, 70 8, 98 6" vector-effect="non-scaling-stroke" />
           </svg>
-          <span class="absolute top-[calc(100%+0.35rem)] left-1/2 -rotate-3 font-marker text-base whitespace-nowrap">e não termina nenhum :P</span>
-        </UiUvMark></span> pra aprender coisa nova, quase sempre com Vue, React ou Node.</p>
+          <span class="absolute top-[calc(100%+0.35rem)] left-1/2 -rotate-3 font-marker text-base whitespace-nowrap">{{ $t('jinx.unfinished') }}</span>
+        </UiUvMark></span></template></i18n-t>
       </div>
     </UiSection>
 
@@ -211,10 +210,10 @@ useHead({
 
     <UiCard class="relative flex items-center justify-center p-4">
       <UiSticker icon="mdi:lightning-bolt" color="#FF7A1A" side="left" :size="64" :rotate="-18" top="0.25rem" offset="5.5rem" />
-      <p class="font-mono text-sm text-foreground-accent cursor-default">Feito com &lt;3 por <abbr title="André Silveira">mim</abbr>. <!-- O código-fonte está disponível no GitHub. --></p>
+      <i18n-t keypath="footer.madeBy" tag="p" scope="global" class="font-mono text-sm text-foreground-accent cursor-default"><template #me><abbr title="André Silveira">{{ $t('footer.me') }}</abbr></template></i18n-t>
       <!-- A assinatura dela, embaixo da dele. -->
       <UiUvMark class="top-1/2 right-3 flex -translate-y-1/2 -rotate-3 items-center gap-1.5">
-        <span class="font-hand text-2xl font-bold text-uv-cyan">e estragado com &lt;3 por mim</span>
+        <span class="font-hand text-2xl font-bold text-uv-cyan">{{ $t('jinx.footer') }}</span>
         <svg viewBox="0 0 30 30" class="size-7 overflow-visible text-uv-pink" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 2.5 C 7 2.5, 2.5 8, 3 15.5 C 3.5 23, 9 27.5, 15.5 27 C 22.5 26.5, 27.5 21.5, 27 14 C 26.5 6.5, 21.5 2.5, 15 2.5 Z" />
           <path d="M8 9 l4 4 M12 9 l-4 4 M17.5 8.5 l4 4 M21.5 8.5 l-4 4" />

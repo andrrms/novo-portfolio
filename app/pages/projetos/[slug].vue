@@ -5,19 +5,21 @@
  */
 const IMMERSIVE = true;
 
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
 const slug = String(useRoute().params.slug);
 
-const { data: project } = await useAsyncData(`projeto-${slug}`, () =>
-  queryCollection('projetos').path(`/projetos/${slug}`).first());
+const { data: project } = await useAsyncData(`projeto-${locale.value}-${slug}`, () => (locale.value === 'en'
+  ? queryCollection('projects').path(`/en/projects/${slug}`).first()
+  : queryCollection('projetos').path(`/projetos/${slug}`).first()));
 
 if (!project.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado', fatal: true });
+  throw createError({ statusCode: 404, statusMessage: t('projects.notFound'), fatal: true });
 }
 
 useHead({ htmlAttrs: { 'data-project': IMMERSIVE ? slug : undefined } });
 
 const { siteUrl } = useRuntimeConfig().public;
-const url = `${siteUrl}/projetos/${slug}`;
 
 useSeoMeta({
   title: project.value.title,
@@ -25,11 +27,8 @@ useSeoMeta({
   ogTitle: project.value.title,
   ogDescription: project.value.description,
   ogType: 'article',
-  ogUrl: url,
   ogImage: { url: `${siteUrl}/projetos/${slug}.jpg`, width: 1200, height: 630, alt: project.value.title },
 });
-
-useHead({ link: [{ rel: 'canonical', href: url }] });
 </script>
 
 <template>
@@ -52,12 +51,12 @@ useHead({ link: [{ rel: 'canonical', href: url }] });
         :style="projectTransition(slug, 'frame')"
       >
         <NuxtLink
-          to="/#projetos"
+          :to="localePath({ name: 'index', hash: '#projetos' })"
           class="inline-flex items-center gap-2 px-4 py-2 font-mono text-sm"
           :class="IMMERSIVE ? 'text-white/80 hover:text-white' : 'text-foreground-accent hover:text-primary'"
         >
           <Icon name="material-symbols:arrow-back-rounded" size="1.1em" />
-          Projetos
+          {{ $t('projects.title') }}
         </NuxtLink>
 
         <div

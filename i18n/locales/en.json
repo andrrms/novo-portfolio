@@ -1,0 +1,99 @@
+{
+  "seo": {
+    "description": "Full-stack developer with a solid front-end foundation.",
+    "imageAlt": "André Silveira, full-stack developer",
+    "jobTitle": "Full-stack developer"
+  },
+  "nav": {
+    "switchLanguage": "PT: ler em português",
+    "scrollTop": "Back to top"
+  },
+  "profile": {
+    "tagline": "Full-stack developer with a {solid} front-end foundation.",
+    "solid": "solid",
+    "role": "Tech lead",
+    "location": "Campo Grande, MS - Brazil"
+  },
+  "about": {
+    "title": "About Me",
+    "work": "I'm a full-stack developer and {highlight}. I've been at Catálise Investimentos since 2023, working on the front end in Vue and Nuxt and the back end in PHP.",
+    "workHighlight": "I taught myself to code",
+    "craft": "I like building complex things in the simplest way possible. I care A LOT about interfaces: accessibility, performance and the small details that {highlight} (but everyone feels).",
+    "craftHighlight": "almost nobody notices",
+    "offWork": "Outside of work, I'm always {highlight} to learn something new, usually with Vue, React or Node.",
+    "offWorkHighlight": "starting side projects"
+  },
+  "projects": {
+    "title": "Projects",
+    "notFound": "Project not found"
+  },
+  "experience": {
+    "title": "Experience",
+    "current": "Present"
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "write": "Write a testimonial",
+    "received": "Got it! It'll show up here once I've read it.",
+    "name": "Name",
+    "role": "Role and company",
+    "link": "Link",
+    "optional": "(optional)",
+    "text": "Testimonial",
+    "send": "Send",
+    "sending": "Sending…",
+    "tooMany": "Too many submissions for now. Try again later.",
+    "failed": "Couldn't send it. Try again."
+  },
+  "now": {
+    "title": "Now",
+    "playlist": "Spotify playlist",
+    "music": "music",
+    "playing": "playing now",
+    "played": "played {when}",
+    "time": "time",
+    "timeIn": "in Campo Grande, Brazil",
+    "behind": "{hours} behind you",
+    "ahead": "{hours} ahead of you",
+    "building": "building"
+  },
+  "cassette": {
+    "playing": "now playing",
+    "last": "last played",
+    "playingLabel": "Now playing: {title}, by {artist}",
+    "lastLabel": "Last played: {title}, by {artist}",
+    "flipToA": "Flip the tape to side A",
+    "flipToB": "Flip the tape to side B"
+  },
+  "games": {
+    "title": "Games",
+    "favorite": "favorite",
+    "allTime": "all-time favorite"
+  },
+  "buttons": {
+    "email": "Questions or comments? Send me an email"
+  },
+  "footer": {
+    "madeBy": "Made with <3 by {me}.",
+    "me": "me"
+  },
+  "lamp": {
+    "on": "Turn the light on",
+    "off": "Turn the light off"
+  },
+  "jinx": {
+    "wasHere": "WAS HERE",
+    "solid": "EXPLOSIVE",
+    "role": "boss of what?",
+    "selfTaught": "i taught myself to blow stuff up",
+    "noticed": "I NOTICED ;)",
+    "unfinished": "and never finishing any :P",
+    "stalkr": "are you stalking me?!",
+    "orla": "how much can i\nspend on gunpowder?",
+    "daysWithout": "DAYS WITHOUT\nEXPLOSIONS:",
+    "louder": "LOUDER!!",
+    "sleep": "sleep is for the weak",
+    "thisOne": "THIS ONE",
+    "footer": "and ruined with <3 by me"
+  }
+}

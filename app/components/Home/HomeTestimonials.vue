@@ -18,6 +18,7 @@ declare global {
  * depoimentos (server/api/depoimentos.post.ts); só aparece aqui depois do merge.
  * Sem a chave do Turnstile, o formulário não aparece.
  */
+const { t, locale } = useI18n();
 const { turnstileSiteKey } = useRuntimeConfig().public;
 // Guardada no payload: a volta para a home, vindo de um projeto, não espera a rede.
 const { data: testimonials } = await useFetch('/api/depoimentos', {
@@ -44,7 +45,7 @@ async function onToggle(event: ToggleEvent) {
     // O desafio roda no envio e só aparece quando precisa de interação.
     'execution': 'execute',
     'appearance': 'interaction-only',
-    'language': 'pt-br',
+    'language': locale.value.toLowerCase(),
     'callback': (token: string) => pendingToken?.resolve(token),
     // Qualquer fim sem token destrava o envio, em vez de deixá-lo em "Enviando…".
     'error-callback': () => pendingToken?.reject(),
@@ -77,15 +78,15 @@ async function submit() {
   } catch (error) {
     status.value = 'error';
     errorMessage.value = error instanceof FetchError && error.statusCode === 429
-      ? 'Muitos envios por agora. Tenta de novo mais tarde.'
-      : 'Não deu para enviar. Tenta de novo.';
+      ? t('testimonials.tooMany')
+      : t('testimonials.failed');
   }
 }
 </script>
 
 <template>
   <template v-if="testimonials?.length || turnstileSiteKey">
-  <UiSection id="depoimentos" title="Depoimentos" class="scroll-mt-24">
+  <UiSection id="depoimentos" :title="$t('testimonials.title')" class="scroll-mt-24">
     <ul v-if="testimonials?.length" class="divide-y divide-foreground-muted border-b border-foreground-muted">
       <li v-for="testimonial in testimonials" :key="`${testimonial.date}-${testimonial.name}`">
         <figure class="space-y-3 p-4">
@@ -101,27 +102,27 @@ async function submit() {
 
     <details v-if="turnstileSiteKey" class="group" @toggle="onToggle">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-mono font-medium text-primary hover:underline underline-offset-3 focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-        Escrever um depoimento
+        {{ $t('testimonials.write') }}
         <Icon name="material-symbols:expand-more" size="1.5em" class="transition-transform group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
 
-      <p v-if="status === 'sent'" ref="confirmation" tabindex="-1" class="px-4 pb-4 outline-none">Recebido! Ele aparece aqui depois que eu ler.</p>
+      <p v-if="status === 'sent'" ref="confirmation" tabindex="-1" class="px-4 pb-4 outline-none">{{ $t('testimonials.received') }}</p>
 
       <form v-else class="grid gap-4 px-4 pb-4 sm:grid-cols-2" @submit.prevent="submit">
         <label class="field">
-          Nome
+          {{ $t('testimonials.name') }}
           <input v-model="form.name" required minlength="2" maxlength="80" autocomplete="name" />
         </label>
         <label class="field">
-          <span>Cargo e empresa <span class="text-foreground-accent">(opcional)</span></span>
+          <span>{{ $t('testimonials.role') }} <span class="text-foreground-accent">{{ $t('testimonials.optional') }}</span></span>
           <input v-model="form.role" maxlength="120" autocomplete="organization-title" />
         </label>
         <label class="field sm:col-span-2">
-          <span>Link <span class="text-foreground-accent">(opcional)</span></span>
+          <span>{{ $t('testimonials.link') }} <span class="text-foreground-accent">{{ $t('testimonials.optional') }}</span></span>
           <input v-model="form.link" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/…" autocomplete="url" />
         </label>
         <label class="field sm:col-span-2">
-          Depoimento
+          {{ $t('testimonials.text') }}
           <textarea v-model="form.text" required minlength="20" maxlength="800" rows="5" />
         </label>
 
@@ -137,7 +138,7 @@ async function submit() {
             :disabled="status === 'sending'"
             class="cursor-pointer border border-primary bg-primary px-4 py-2 font-mono font-medium text-primary-foreground hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70"
           >
-            {{ status === 'sending' ? 'Enviando…' : 'Enviar' }}
+            {{ status === 'sending' ? $t('testimonials.sending') : $t('testimonials.send') }}
           </button>
           <p role="status" class="text-sm">{{ status === 'error' ? errorMessage : '' }}</p>
         </div>

@@ -18,6 +18,8 @@ const props = defineProps<{
   expandLatest?: boolean;
 }>();
 
+const { locale } = useI18n();
+
 const totalTimeStr = computed(() => {
   if (props.positions.length === 0) {
     return '';
@@ -27,7 +29,7 @@ const totalTimeStr = computed(() => {
   // positions vem do mais recente para o mais antigo: o fim é o do primeiro cargo.
   const endDate = props.company.current ? new Date().toISOString() : props.positions[0]!.endDate;
 
-  return readableTimeStr(startDate, endDate);
+  return readableTimeStr(locale.value, startDate, endDate);
 });
 
 const imageModules = import.meta.glob('~/assets/images/*.*{png,jpg,jpeg,svg,gif}', {
@@ -55,7 +57,7 @@ const imageUrl = computed(() => getProcessedImageUrl(props.company.logo));
           <UiUvMark v-if="company.jinx" class="top-1/2 left-[calc(100%+7.5rem)] -translate-y-1/2 -rotate-4 font-hand text-2xl font-bold whitespace-nowrap text-uv-pink">{{ company.jinx }}</UiUvMark>
         </h3>
         <UiChalkMark v-if="company.current" variant="circle" class="ms-1">
-          <span class="bg-primary text-primary-foreground font-bold text-xs rounded-full px-1.5 py-0.5 select-none">Atualmente</span>
+          <span class="bg-primary text-primary-foreground font-bold text-xs rounded-full px-1.5 py-0.5 select-none">{{ $t('experience.current') }}</span>
         </UiChalkMark>
       </div>
       <div class="flex items-center gap-2 text-xs text-foreground-accent">

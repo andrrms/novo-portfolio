@@ -4,16 +4,20 @@
  * O card inteiro leva à página do projeto, mas o link fica só no nome, para o leitor de tela anunciar só ele.
  * Cada parte do card tem o mesmo nome de transição da página: na troca, elas saem daqui para lá.
  */
+const { locale } = useI18n();
+
 // A lista só muda a cada deploy: guardada, a volta para a home não espera a rede.
 const { data } = await useFetch('/api/projetos', {
+  // Valor fixo, não o ref: ao trocar de idioma, quem busca a outra lista é a página nova.
+  query: { locale: locale.value },
   getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
 });
 
-const projects = computed(() => data.value?.map(project => ({ ...project, slug: project.stem.replace('projetos/', '') })));
+const projects = computed(() => data.value?.map(project => ({ ...project, slug: project.stem.split('/').at(-1)! })));
 </script>
 
 <template>
-  <UiSection id="projetos" title="Projetos" class="scroll-mt-24">
+  <UiSection id="projetos" :title="$t('projects.title')" class="scroll-mt-24">
     <ul class="grid sm:grid-cols-2">
       <li
         v-for="project in projects"
@@ -31,10 +35,10 @@ const projects = computed(() => data.value?.map(project => ({ ...project, slug: 
             <path d="M4 22 C 4 6, 26 6, 26 22 M34 22 C 34 4, 58 4, 58 22" />
             <path d="M15 19 a2 2 0 1 1 2 -2 a4 4 0 1 1 -4 4 M46 18 a2 2 0 1 1 2 -2 a4 4 0 1 1 -4 4" stroke="var(--color-uv-cyan)" stroke-width="1.8" />
           </svg>
-          <span class="mt-1 font-marker text-base whitespace-nowrap text-uv-cyan [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">tá me stalkeando, é?!</span>
+          <span class="mt-1 font-marker text-base whitespace-nowrap text-uv-cyan [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">{{ $t('jinx.stalkr') }}</span>
         </UiUvMark>
         <UiUvMark v-else-if="project.slug === 'orla'" class="top-6 right-6 flex -rotate-4 items-center gap-1.5">
-          <span class="font-marker text-base leading-tight whitespace-nowrap text-uv-pink [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">quanto dá pra<br>gastar em pólvora?</span>
+          <span class="font-marker text-base leading-tight whitespace-pre text-uv-pink [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">{{ $t('jinx.orla') }}</span>
           <svg viewBox="0 0 30 34" class="w-8 overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="14" cy="21" r="11" stroke="var(--color-uv-cyan)" stroke-width="2.4" />
             <path d="M20 12 q 3 -6 7 -7" stroke="var(--color-uv-cyan)" stroke-width="2" />

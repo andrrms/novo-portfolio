@@ -1,10 +1,13 @@
 import { readdirSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 
-// Uma página por arquivo de content/projetos (content.config.ts).
-const projectRoutes = readdirSync(new URL('./content/projetos', import.meta.url))
-  .filter(file => file.endsWith('.md'))
-  .map(file => `/projetos/${file.slice(0, -3)}`);
+const siteUrl = 'https://asilveira.com.br';
+
+// Uma página por arquivo de content/projetos e content/en/projects (content.config.ts).
+const projectRoutes = ['projetos', 'en/projects'].flatMap(folder =>
+  readdirSync(new URL(`./content/${folder}`, import.meta.url))
+    .filter(file => file.endsWith('.md'))
+    .map(file => `/${folder}/${file.slice(0, -3)}`));
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -18,7 +21,25 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@vueuse/nuxt',
     '@nuxt/content',
+    '@nuxtjs/i18n',
   ],
+
+  // Português na raiz e inglês em /en. Os textos ficam em i18n/locales.
+  i18n: {
+    baseUrl: siteUrl,
+    defaultLocale: 'pt-BR',
+    strategy: 'prefix_except_default',
+    locales: [
+      { code: 'pt-BR', language: 'pt-BR', file: 'pt-BR.json' },
+      { code: 'en', language: 'en-US', file: 'en.json' },
+    ],
+    customRoutes: 'config',
+    pages: {
+      'projetos-slug': { en: '/projects/[slug]' },
+    },
+    // O idioma vem só da URL: quem abre um link vê o idioma do link.
+    detectBrowserLanguage: false,
+  },
 
   vite: {
     plugins: [
@@ -34,11 +55,9 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'pt-BR' },
       meta: [
         { name: 'theme-color', content: '#2438C6' },
         { property: 'og:site_name', content: 'André Silveira' },
-        { property: 'og:locale', content: 'pt_BR' },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
@@ -59,7 +78,7 @@ export default defineNuxtConfig({
     public: {
       turnstileSiteKey: '',
       // Base das URLs absolutas (canonical, og:image, sitemap). O app também responde no squareweb.app.
-      siteUrl: 'https://asilveira.com.br',
+      siteUrl,
     },
   },
 

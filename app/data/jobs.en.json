@@ -1,0 +1,127 @@
+[
+	{
+		"company": {
+			"name": "Catálise",
+			"website": "https://cataliseinvestimentos.com",
+			"logo": "logo-catalise.jpg",
+			"location": "Curitiba, Brazil (Remote)",
+			"current": true,
+			"jinx": "catalyst? chain reaction. BOOM!"
+		},
+		"positions": [
+			{
+				"title": "Tech Lead",
+				"icon": "material-symbols:supervisor-account-outline-rounded",
+				"startDate": "2026-09-01",
+				"description": "Technical lead for the front end of the company's new systems, built to gradually replace the legacy platform, working closely with the back-end team and staying hands-on in development.",
+				"responsibilities": [
+					"Technical leadership of front-end development for the new systems.",
+					"Front-end architecture, standards, implementation approaches and technical direction.",
+					"Hands-on development of new features alongside the rest of the team.",
+					"Close work with the back end on defining and integrating APIs and contracts between applications.",
+					"Code review and technical support for developers during implementation and troubleshooting.",
+					"Assigning and tracking work based on priorities, dependencies and team capacity.",
+					"Taking part in technical and product decisions about how the new systems evolve."
+				],
+				"tags": [
+					"Vue.js",
+					"Nuxt.js",
+					"TypeScript",
+					"Pinia",
+					"TailwindCSS",
+					"Front-end architecture",
+					"Code review",
+					"API integration",
+					"Technical leadership"
+				]
+			},
+			{
+				"title": "Mid-level Full-stack Developer",
+				"startDate": "2024-04-01",
+				"endDate": "2026-09-01",
+				"description": "Developed and evolved the company's systems, first on improvements and bug fixing, then with a growing focus on new features, integrations and building the new platform.",
+				"responsibilities": [
+					"Development of new features and improvements across the company's systems.",
+					"Investigation and resolution of bugs, mainly early in the role.",
+					"Integrations between internal systems, APIs and external services.",
+					"Gathering, refining and implementing new requirements.",
+					"Process automation and improvement of internal tools.",
+					"Contribution to the new system built to replace the legacy platform.",
+					"Front-end work on the new platform in close collaboration with back-end developers.",
+					"Input on technical decisions and on the initial structure of the new application."
+				],
+				"tags": [
+					"Vue.js",
+					"Nuxt.js",
+					"Pinia",
+					"TailwindCSS",
+					"PHP",
+					"Laravel",
+					"SQL",
+					"Redis",
+					"Websockets",
+					"Pipefy",
+					"JavaScript",
+					"Docker"
+				]
+			},
+			{
+				"title": "Junior Full-stack Developer",
+				"jinx": "Jr. = Jinx rulez",
+				"startDate": "2023-04-01",
+				"endDate": "2024-04-01",
+				"description": "Generalist role developing and supporting the company's systems, working across different parts of the application and operations as the team needed.",
+				"responsibilities": [
+					"Development of new features and maintenance of legacy and modern systems.",
+					"Investigation and fixing of technical and operational issues.",
+					"Technical support for internal teams and follow-up on requests.",
+					"Development and maintenance of integrations with internal and external APIs and systems.",
+					"Integration with systems from financial institutions and partners.",
+					"Contribution to automations and internal process improvements.",
+					"Exposure to different parts of the stack and the development cycle, from requirements to delivery."
+				],
+				"tags": [
+					"PHP",
+					"SQL",
+					"Redis",
+					"HTML",
+					"CSS",
+					"JavaScript",
+					"Docker"
+				]
+			}
+		]
+	},
+	{
+		"company": {
+			"name": "Kenzie Academy Brasil",
+			"website": "https://www.kenzie.com.br/",
+			"logo": "logo-kenzie.jpg",
+			"location": "Remote",
+			"current": false
+		},
+		"positions": [
+			{
+				"title": "Peer Coach (Teaching Assistant)",
+				"icon": "material-symbols:work-outline",
+				"startDate": "2022-03-01",
+				"endDate": "2022-07-01",
+				"responsibilities": [
+					"Regular contact with students.",
+					"Grading of assignments and activities.",
+					"Support in the Q&A channel.",
+					"Reports on student progress.",
+					"Running tests."
+				],
+				"tags": [
+					"JavaScript",
+					"Design Patterns",
+					"Scrum",
+					"DOM",
+					"HTML",
+					"CSS"
+				]
+			}
+		]
+	}
+]

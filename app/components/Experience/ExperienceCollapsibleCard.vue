@@ -6,25 +6,15 @@ const props = defineProps<{
   defaultOpen?: boolean;
 }>();
 
+const { t, locale } = useI18n();
+
 // Sem timeZone: createDateFromString cria a data no fuso local, e outro fuso aqui a jogaria para o mês anterior.
-const startDate = computed(() => (
-  capitalizeFirstLetter(
-    createDateFromString(props.position.startDate).toLocaleDateString('pt-BR', {
-      month: 'long',
-      year: 'numeric',
-    })
-  )
-));
-const endDate = computed(() => (
-  props.position.endDate
-    ? capitalizeFirstLetter(
-        createDateFromString(props.position.endDate).toLocaleDateString('pt-BR', {
-          month: 'long',
-          year: 'numeric',
-        })
-      )
-    : 'Atualmente'
-));
+const formatMonth = (date: string) => capitalizeFirstLetter(
+  createDateFromString(date).toLocaleDateString(locale.value, { month: 'long', year: 'numeric' }),
+);
+
+const startDate = computed(() => formatMonth(props.position.startDate));
+const endDate = computed(() => (props.position.endDate ? formatMonth(props.position.endDate) : t('experience.current')));
 </script>
 
 <template>

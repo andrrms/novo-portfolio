@@ -21,14 +21,16 @@ const props = defineProps<{
   } | null;
 }>();
 
+const { t, locale } = useI18n();
+
 const track = toRef(props, 'track');
 
 const side = ref<'A' | 'B'>('A');
 
 const label = computed(() => {
   if (!track.value) return null;
-  const status = track.value.nowPlaying ? 'Ouvindo agora' : 'Última ouvida';
-  return `${status}: ${track.value.title}, de ${track.value.artist}`;
+  const { nowPlaying, title, artist } = track.value;
+  return t(nowPlaying ? 'cassette.playingLabel' : 'cassette.lastLabel', { title, artist });
 });
 
 // Geometria em unidades do viewBox (1 unidade ≈ 0,1 mm de uma fita real).
@@ -351,7 +353,7 @@ const GRIP_LINES = Array.from({ length: 12 }, (_, index) => index * 10);
             <rect x="50" y="96" width="900" height="6" fill="#2438C6" />
             <text x="84" y="82" class="print band">C-90 · Type I · Normal bias</text>
             <text x="916" y="82" text-anchor="end" class="print band">
-              <template v-if="track && side === 'A'">{{ track.nowPlaying ? '● ouvindo agora' : 'última ouvida' }}</template>
+              <template v-if="track && side === 'A'">{{ track.nowPlaying ? `● ${$t('cassette.playing')}` : $t('cassette.last') }}</template>
             </text>
             <text x="80" y="196" class="side">{{ side }}</text>
             <path d="M150 168 H916 M150 214 H916" stroke="#1B2370" stroke-opacity=".2" stroke-width="2" />
@@ -363,7 +365,7 @@ const GRIP_LINES = Array.from({ length: 12 }, (_, index) => index * 10);
           <!-- Escrita à mão: HTML para cortar títulos longos com reticências. -->
           <foreignObject v-if="side === 'B'" x="150" y="108" width="766" height="112">
             <div class="writing">
-              <p class="phrase">{{ sideB.phrase }}</p>
+              <p class="phrase">{{ sideB.phrase[locale] }}</p>
             </div>
           </foreignObject>
           <foreignObject v-else-if="track" x="150" y="108" width="766" height="112">
@@ -423,10 +425,10 @@ const GRIP_LINES = Array.from({ length: 12 }, (_, index) => index * 10);
     <button
       type="button"
       class="hit side-button"
-      :aria-label="side === 'A' ? 'Virar a fita para o lado B' : 'Virar a fita para o lado A'"
+      :aria-label="side === 'A' ? $t('cassette.flipToB') : $t('cassette.flipToA')"
       @click="flip"
     />
-    <p class="sr-only" aria-live="polite">{{ side === 'B' ? sideB.phrase : '' }}</p>
+    <p class="sr-only" aria-live="polite">{{ side === 'B' ? sideB.phrase[locale] : '' }}</p>
   </div>
 </template>
 

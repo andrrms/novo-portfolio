@@ -24,10 +24,11 @@ const GAMES: { slug: string; name: string; href: string; favorite?: Favorite }[]
   { slug: 'bioshock-infinite', name: 'BioShock Infinite', href: 'https://store.steampowered.com/app/8870' },
 ];
 
-const FAVORITE_LABEL: Record<Favorite, string> = {
-  'favorite': 'favorito',
-  'all-time': 'favorito de todos',
-};
+const { t } = useI18n();
+const favoriteLabel = computed<Record<Favorite, string>>(() => ({
+  'favorite': t('games.favorite'),
+  'all-time': t('games.allTime'),
+}));
 
 // Onde cada adesivo de estrela foi colado: variado à mão para parecer aleatório,
 // mas fixo, para não mudar a cada visita nem divergir entre servidor e navegador.
@@ -40,7 +41,7 @@ const STAR_SPOTS: Record<string, Record<string, string>> = {
 </script>
 
 <template>
-  <UiSection title="Jogos">
+  <UiSection :title="$t('games.title')">
     <div class="relative">
       <ul class="games grid grid-cols-4 gap-3 p-4 sm:grid-cols-8">
         <li v-for="game in GAMES" :key="game.slug" class="game">
@@ -49,7 +50,7 @@ const STAR_SPOTS: Record<string, Record<string, string>> = {
             target="_blank"
             rel="noopener noreferrer"
             class="cover"
-            :aria-label="game.favorite ? `${game.name} (${FAVORITE_LABEL[game.favorite]})` : game.name"
+            :aria-label="game.favorite ? `${game.name} (${favoriteLabel[game.favorite]})` : game.name"
           >
             <img :src="`/games/${game.slug}.webp`" alt="" width="200" height="300" loading="lazy" draggable="false">
           </a>
@@ -83,7 +84,7 @@ const STAR_SPOTS: Record<string, Record<string, string>> = {
           <svg viewBox="0 0 40 24" class="w-[70%] -rotate-8 overflow-visible" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 21 L5 4 L14 14 L21 1 L27 13 L37 3 L36 21 Z" />
           </svg>
-          <span class="mt-9 rotate-6 font-marker text-lg whitespace-nowrap text-uv-pink [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">É ESSE</span>
+          <span class="mt-9 rotate-6 font-marker text-lg whitespace-nowrap text-uv-pink [paint-order:stroke] [-webkit-text-stroke:4px_var(--color-uv-ink)]">{{ $t('jinx.thisOne') }}</span>
         </span>
       </UiUvMark>
 
@@ -91,7 +92,7 @@ const STAR_SPOTS: Record<string, Record<string, string>> = {
       <UiUvMark class="right-8 -bottom-14 -rotate-4 text-uv-pink">
         <span class="relative flex items-end gap-2 whitespace-nowrap">
           <UiJinxTag class="w-44" />
-          <span class="mb-3 font-spray text-4xl leading-none">ESTEVE AQUI</span>
+          <span class="mb-3 font-spray text-4xl leading-none">{{ $t('jinx.wasHere') }}</span>
           <span class="absolute top-[88%] left-[66%] h-8 w-1 rounded-full bg-current" />
           <span class="absolute top-[88%] left-[84%] h-4 w-1 rounded-full bg-current" />
         </span>

@@ -1,0 +1,99 @@
+{
+  "seo": {
+    "description": "Desenvolvedor full-stack com base sólida em front-end.",
+    "imageAlt": "André Silveira, desenvolvedor full-stack",
+    "jobTitle": "Desenvolvedor full-stack"
+  },
+  "nav": {
+    "switchLanguage": "EN: read in English",
+    "scrollTop": "Voltar ao topo"
+  },
+  "profile": {
+    "tagline": "Desenvolvedor full-stack com base {solid} em front-end.",
+    "solid": "sólida",
+    "role": "Líder técnico",
+    "location": "Campo Grande, MS - Brasil"
+  },
+  "about": {
+    "title": "Sobre Mim",
+    "work": "Sou desenvolvedor full-stack e {highlight}. Desde 2023 trabalho na Catálise Investimentos, cuidando do front-end em Vue e Nuxt e do back-end em PHP.",
+    "workHighlight": "aprendi a programar sozinho",
+    "craft": "Gosto de construir coisas complexas do jeito mais simples possível. Me importo MUITO com interface: acessibilidade, performance e os detalhes pequenos que {highlight} (mas todo mundo sente).",
+    "craftHighlight": "quase ninguém nota",
+    "offWork": "Fora do trabalho, vivo {highlight} pra aprender coisa nova, quase sempre com Vue, React ou Node.",
+    "offWorkHighlight": "começando projeto pessoal"
+  },
+  "projects": {
+    "title": "Projetos",
+    "notFound": "Projeto não encontrado"
+  },
+  "experience": {
+    "title": "Experiências",
+    "current": "Atualmente"
+  },
+  "testimonials": {
+    "title": "Depoimentos",
+    "write": "Escrever um depoimento",
+    "received": "Recebido! Ele aparece aqui depois que eu ler.",
+    "name": "Nome",
+    "role": "Cargo e empresa",
+    "link": "Link",
+    "optional": "(opcional)",
+    "text": "Depoimento",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "tooMany": "Muitos envios por agora. Tenta de novo mais tarde.",
+    "failed": "Não deu para enviar. Tenta de novo."
+  },
+  "now": {
+    "title": "Agora",
+    "playlist": "Playlist no Spotify",
+    "music": "música",
+    "playing": "tocando agora",
+    "played": "ouvida {when}",
+    "time": "hora",
+    "timeIn": "em Campo Grande, MS",
+    "behind": "{hours} a menos que você",
+    "ahead": "{hours} a mais que você",
+    "building": "construindo"
+  },
+  "cassette": {
+    "playing": "ouvindo agora",
+    "last": "última ouvida",
+    "playingLabel": "Ouvindo agora: {title}, de {artist}",
+    "lastLabel": "Última ouvida: {title}, de {artist}",
+    "flipToA": "Virar a fita para o lado A",
+    "flipToB": "Virar a fita para o lado B"
+  },
+  "games": {
+    "title": "Jogos",
+    "favorite": "favorito",
+    "allTime": "favorito de todos"
+  },
+  "buttons": {
+    "email": "Questions or comments? Mande um e-mail"
+  },
+  "footer": {
+    "madeBy": "Feito com <3 por {me}.",
+    "me": "mim"
+  },
+  "lamp": {
+    "on": "Acender a luz",
+    "off": "Apagar a luz"
+  },
+  "jinx": {
+    "wasHere": "ESTEVE AQUI",
+    "solid": "EXPLOSIVA",
+    "role": "chefe de quê?",
+    "selfTaught": "eu aprendi a explodir sozinha",
+    "noticed": "EU NOTEI ;)",
+    "unfinished": "e não termina nenhum :P",
+    "stalkr": "tá me stalkeando, é?!",
+    "orla": "quanto dá pra\ngastar em pólvora?",
+    "daysWithout": "DIAS SEM\nEXPLOSÃO:",
+    "louder": "AUMENTA!!",
+    "sleep": "dormir é pra fraco",
+    "thisOne": "É ESSE",
+    "footer": "e estragado com <3 por mim"
+  }
+}
