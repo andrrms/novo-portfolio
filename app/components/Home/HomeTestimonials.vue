@@ -3,7 +3,6 @@ import { FetchError } from 'ofetch';
 
 interface Turnstile {
   render: (element: HTMLElement, options: Record<string, unknown>) => string;
-  execute: (widgetId: string) => void;
   reset: (widgetId: string) => void;
 }
 
@@ -33,6 +32,9 @@ const errorMessage = ref('');
 const widget = useTemplateRef<HTMLElement>('widget');
 const confirmation = useTemplateRef<HTMLElement>('confirmation');
 let widgetId: string | undefined;
+// Pronto antes do envio na maioria das vezes: o desafio roda enquanto a pessoa escreve.
+let token: string | undefined;
+let failed = false;
 let pendingToken: { resolve: (token: string) => void; reject: () => void } | undefined;
 
 const { load } = useScriptTag('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', undefined, { manual: true });
@@ -42,25 +44,41 @@ async function onToggle(event: ToggleEvent) {
   await load();
   widgetId = window.turnstile?.render(widget.value, {
     'sitekey': turnstileSiteKey,
-    // O desafio roda no envio e só aparece quando precisa de interação.
-    'execution': 'execute',
+    // Só aparece quando precisa de interação.
     'appearance': 'interaction-only',
     'language': locale.value.toLowerCase(),
-    'callback': (token: string) => pendingToken?.resolve(token),
-    // Qualquer fim sem token destrava o envio, em vez de deixá-lo em "Enviando…".
-    'error-callback': () => pendingToken?.reject(),
-    'expired-callback': () => pendingToken?.reject(),
-    'timeout-callback': () => pendingToken?.reject(),
-    'unsupported-callback': () => pendingToken?.reject(),
+    'callback': (value: string) => {
+      token = value;
+      pendingToken?.resolve(value);
+    },
+    // O token vale 5 minutos; vencido, o Turnstile busca outro sozinho.
+    'expired-callback': () => {
+      token = undefined;
+    },
+    'error-callback': onFailure,
+    'timeout-callback': onFailure,
+    'unsupported-callback': onFailure,
   });
+}
+
+// Destrava o envio que estiver esperando, em vez de deixá-lo em "Enviando…".
+function onFailure() {
+  failed = true;
+  pendingToken?.reject();
+}
+
+function restartChallenge() {
+  token = undefined;
+  failed = false;
+  if (widgetId) window.turnstile?.reset(widgetId);
 }
 
 function getToken() {
   return new Promise<string>((resolve, reject) => {
-    if (!window.turnstile || !widgetId) return reject();
+    if (!widgetId) return reject();
+    if (token) return resolve(token);
     pendingToken = { resolve, reject };
-    window.turnstile.reset(widgetId);
-    window.turnstile.execute(widgetId);
+    if (failed) restartChallenge();
   });
 }
 
@@ -77,6 +95,8 @@ async function submit() {
     confirmation.value?.focus();
   } catch (error) {
     status.value = 'error';
+    // Cada token serve para um envio só.
+    restartChallenge();
     errorMessage.value = error instanceof FetchError && error.statusCode === 429
       ? t('testimonials.tooMany')
       : t('testimonials.failed');
