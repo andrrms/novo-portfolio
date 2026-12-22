@@ -35,6 +35,11 @@ svg:not(.pin) {
   opacity: .9;
 }
 
+/* Luz apagada: as linhas recuam para não atrapalhar as pichações (HomeTestimonialJinx). */
+html[data-lights="off"] .spot:not(.reserved) svg:not(.pin) {
+  opacity: .2;
+}
+
 .name {
   position: absolute;
   right: 12%;
@@ -50,7 +55,7 @@ svg:not(.pin) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  svg:not(.pin) {
+  .reserved svg:not(.pin) {
     transition: opacity 500ms 2300ms;
   }
 

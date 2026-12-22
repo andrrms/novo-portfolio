@@ -34,7 +34,7 @@
   "testimonials": {
     "title": "Testimonials",
     "write": "Write your testimonial",
-    "inviteTitle": "Have we worked together?",
+    "inviteTitle": "Worked with me?",
     "inviteText": "Tell me how it went",
     "receivedTitle": "Got it!",
     "receivedText": "It'll show up here once I've read it",
@@ -111,6 +111,10 @@
     "louder": "LOUDER!!",
     "sleep": "sleep is for the weak",
     "thisOne": "THIS ONE",
-    "footer": "and ruined with <3 by me"
+    "footer": "and ruined with <3 by me",
+    "testimonial": "working with him\nwas a BLAST. like,\nLITERALLY!!",
+    "launcher": "my rocket launcher\nliked it too",
+    "survived": "DID YOU SURVIVE?",
+    "mySpot": "hey!! that spot\nwas MINE >:("
   }
 }

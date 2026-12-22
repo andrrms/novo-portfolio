@@ -38,6 +38,8 @@ defineExpose({ confirm });
     <HomeTestimonialSpot class="absolute! top-10 left-6 hidden w-42 -rotate-5 sm:block" :pin="0" :name="sent ? firstName : undefined" />
     <HomeTestimonialSpot class="absolute! top-10 right-6 hidden w-42 rotate-4 sm:block" :pin="1" />
 
+    <HomeTestimonialJinx :sent />
+
     <!-- As duas mensagens dividem o mesmo lugar: o mural não muda de altura. -->
     <div class="grid justify-items-center *:[grid-area:1/1]">
       <div class="invite" :aria-hidden="sent">
@@ -93,6 +95,11 @@ defineExpose({ confirm });
 
 .sent .invite {
   visibility: hidden;
+}
+
+/* Luz apagada: o convite recua e dá espaço para as pichações. */
+html[data-lights="off"] .invite {
+  opacity: .3;
 }
 
 @media (prefers-reduced-motion: no-preference) {
