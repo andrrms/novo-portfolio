@@ -8,7 +8,8 @@ export default (firstDate: string, secondDate: string = new Date().toISOString()
   const start = new Date(firstDate);
   const end = new Date(secondDate);
 
-  const totalMonths = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+  // Em UTC, como as datas ISO são lidas: no fuso local, o dia 1º cairia no mês anterior.
+  const totalMonths = (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + (end.getUTCMonth() - start.getUTCMonth());
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
 
